@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    #image {
+      width: 500px;
+      height: 300px;
+      border: 2px solid #333;
+      margin: 0 auto 20px;
+      line-height: 300px;
+      font-size: 18px;
+      color: #444;
+      background-color: #f0f0f0;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .preview {
+      width: 120px;
+      height: 80px;
+      margin: 5px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .preview:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+      <div id="image">
+    Di chuột qua một hình ảnh bên dưới để hiển thị ở đây.
+  </div>
+
+  <img class="preview" alt="Ảnh phong cảnh 1" src="https://picsum.photos/id/1016/400/250" onmouseover="update(this)" onmouseout="undo()">
+  <img class="preview" alt="Ảnh phong cảnh 2" src="https://picsum.photos/id/1025/400/250" onmouseover="update(this)" onmouseout="undo()">
+  <img class="preview" alt="Ảnh phong cảnh 3" src="https://picsum.photos/id/1035/400/250" onmouseover="update(this)" onmouseout="undo()">
+
+  <script>
+    // Hàm cập nhật khi di chuột qua hình
+    function update(previewPic) {
+      console.log("Sự kiện di chuột kích hoạt!");
+      console.log("Nguồn ảnh:", previewPic.src);
+      console.log("Alt ảnh:", previewPic.alt);
+
+      // Lấy phần tử div hiển thị
+      const imageDiv = document.getElementById("image");
+
+      // Thay đổi văn bản thành alt của ảnh
+      imageDiv.innerHTML = previewPic.alt;
+
+      // Thay đổi hình nền thành src của ảnh
+      imageDiv.style.backgroundImage = `url('${previewPic.src}')`;
+    }
+
+    // Hàm hoàn tác khi rời chuột
+    function undo() {
+      console.log("Sự kiện rời chuột kích hoạt!");
+
+      const imageDiv = document.getElementById("image");
+
+      // Trả lại nền gốc và văn bản gốc
+      imageDiv.style.backgroundImage = "url('')";
+      imageDiv.innerHTML = "Di chuột qua một hình ảnh bên dưới để hiển thị ở đây.";
+    }
+  </script>
+</body>
+</html>
